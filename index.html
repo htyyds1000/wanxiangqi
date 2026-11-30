@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>王者万象棋 · 新手全景指南</title>
+<meta name="description" content="王者万象棋新手指南：六人对局规则、能量与运营节奏、英雄等级与觉醒、棋手秘技、阵营联动，附带实时更新的卡牌图鉴、棋手厅、热门阵容与最新资讯。" />
+<meta name="keywords" content="王者万象棋,万象棋,王者荣耀自走棋,新手攻略,卡牌图鉴,棋手,阵容" />
+<meta name="theme-color" content="#06080f" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="王者万象棋 · 新手全景指南" />
+<meta property="og:description" content="十分钟看懂规则、资源与运营节奏，然后带着第一套阵容上场。" />
+<!-- 预连接：接口与官方图片 CDN，能明显缩短首屏图片与数据的等待时间 -->
+<link rel="preconnect" href="https://api.tangdouz.com" />
+<link rel="dns-prefetch" href="https://api.tangdouz.com" />
+<link rel="preconnect" href="https://game-os-cos.kohsocialapp.qq.com" crossorigin />
+<link rel="dns-prefetch" href="https://game-os-cos.kohsocialapp.qq.com" />
+<link rel="preconnect" href="https://staticimage-prod.osgame.qq.com" crossorigin />
+<link rel="preconnect" href="https://static.gametalk.qq.com" crossorigin />
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+<link rel="apple-touch-icon" href="assets/img/favicon.svg" />
+<link rel="stylesheet" href="assets/css/main.css" />
+</head>
+<body>
+
+<!-- 顶部导航 -->
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a class="brand" href="#top" aria-label="回到顶部">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="1.2" opacity=".55"/>
+          <circle cx="16" cy="16" r="9" stroke="currentColor" stroke-width="1" opacity=".3"/>
+          <circle cx="16" cy="7" r="2.1" fill="currentColor"/>
+          <circle cx="25" cy="16" r="2.1" fill="currentColor"/>
+          <circle cx="16" cy="25" r="2.1" fill="currentColor"/>
+          <circle cx="7" cy="16" r="2.1" fill="currentColor"/>
+          <path d="M16 11.5 20.5 16 16 20.5 11.5 16Z" fill="currentColor" opacity=".9"/>
+        </svg>
+      </span>
+      <span class="brand__text">
+        <strong>万象棋</strong>
+        <em>新手全景指南</em>
+      </span>
+    </a>
+
+    <nav class="nav__links" id="navLinks" aria-label="页面导航">
+      <a href="#intro">认识游戏</a>
+      <a href="#mechanics">核心机制</a>
+      <a href="#flow">运营节奏</a>
+      <a href="#cards">卡牌图鉴</a>
+      <a href="#lords">棋手厅</a>
+      <a href="#lineups">阵容库</a>
+      <a href="#tips">新手建议</a>
+      <a href="#news">资讯</a>
+    </nav>
+
+    <div class="nav__actions">
+      <a class="btn btn--ghost btn--sm" href="https://wxq.qq.com/" target="_blank" rel="noopener nofollow">官网</a>
+      <button class="nav__toggle" id="navToggle" aria-label="展开菜单" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero__bg" aria-hidden="true">
+      <div class="hero__grid"></div>
+      <div class="hero__glow hero__glow--1"></div>
+      <div class="hero__glow hero__glow--2"></div>
+      <div class="hero__stars" id="heroStars"></div>
+    </div>
+
+    <div class="hero__art" id="heroArt" aria-hidden="true"></div>
+
+    <div class="wrap hero__inner">
+      <p class="eyebrow"><span class="eyebrow__dot"></span>王者荣耀 IP · 正版英雄自走棋</p>
+      <h1 class="hero__title" id="heroTitle">
+        <span class="hero__title-cn">王者万象棋</span>
+        <span class="hero__title-sub">六人同台，以卡牌联动定胜负</span>
+      </h1>
+      <p class="hero__lead">
+        它不是“凑羁绊”的老一套：没有升星，只有等级与觉醒；不比谁的高费卡多，只看你的效果能不能串起来。
+        这份指南把规则、资源、节奏和三套可抄的作业一次讲清——十分钟读完，就能安心坐上棋盘。
+      </p>
+
+      <div class="hero__pills">
+        <span class="pill">6 人同台</span>
+        <span class="pill">3 次竞拍</span>
+        <span class="pill">5 大阵营</span>
+        <span class="pill">等级上限 999</span>
+        <span class="pill">10 分钟上手</span>
+      </div>
+
+      <div class="hero__cta">
+        <a class="btn btn--primary" href="#intro">
+          开始了解
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn--ghost" href="#cards">直接看卡牌图鉴</a>
+      </div>
+
+      <dl class="hero__stats" id="heroStats" aria-label="游戏数据总览">
+        <div class="stat"><dt>卡牌</dt><dd data-stat="card_total">—</dd></div>
+        <div class="stat"><dt>棋手</dt><dd data-stat="lords">—</dd></div>
+        <div class="stat"><dt>阵容</dt><dd data-stat="lineups">—</dd></div>
+        <div class="stat"><dt>资讯</dt><dd data-stat="news">—</dd></div>
+      </dl>
+    </div>
+
+    <a class="hero__scroll" href="#intro" aria-label="向下滚动">
+      <span></span>
+    </a>
+  </section>
+
+  <!-- 认识游戏 -->
+  <section class="section" id="intro" aria-labelledby="introTitle">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="eyebrow"><span class="eyebrow__line"></span>先把这局棋看懂</p>
+        <h2 id="introTitle">这是一款什么样的棋</h2>
+        <p class="sec-head__lead">
+          六名玩家、一张公共卡池、一套只属于你的阵容。你要做的，是在有限的能量里，把对的人放到对的位置上。
+        </p>
+      </header>
+
+      <div class="grid grid--4">
+        <article class="card reveal" style="--d:.02s">
+          <div class="card__icon">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.5"/><circle cx="16.5" cy="11" r="2.4" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15 15.2c2.4.2 4.2 1.9 4.7 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <h3>六人对局，淘汰赛制</h3>
+          <p>同台竞技的共 6 名玩家，各自经营阵容，每回合捉对交战。战败掉血，血量清零就被淘汰出场。</p>
+        </article>
+
+        <article class="card reveal" style="--d:.06s">
+          <div class="card__icon">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.4l6.1-.8L12 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>活到最后，但前三名都有奖</h3>
+          <p>最终存活的玩家夺冠，前三名都能拿到对应的胜利奖励，所以不必死磕连胜，稳住前三也是上分的好选择。</p>
+        </article>
+
+        <article class="card reveal" style="--d:.1s">
+          <div class="card__icon">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 7h7v7H4zM13 10h7v7h-7z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M11 10.5h2M7.5 14v3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <h3>核心不是羁绊，是「联动」</h3>
+          <p>和传统自走棋最大的区别：阵容强度来自卡牌效果之间的连锁反应。场上全是五阶英雄，没有联动照样拉胯。</p>
+        </article>
+
+        <article class="card reveal" style="--d:.14s">
+          <div class="card__icon">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 21c4.4 0 7-2.9 7-7V7l-7-3-7 3v7c0 4.1 2.6 7 7 7Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 8v5M12 16h.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+          <h3>没有升星，只有等级与觉醒</h3>
+          <p>英雄上场即为 1 级，通过合成与各种机制涨等级，最高可到 999 级；凑到 4 张同名完成三次合成，就能觉醒。</p>
+        </article>
+      </div>
+
+      <blockquote class="quote reveal">
+        <p>“从传统自走棋的『凑羁绊』，变成了万象棋的『凑效果』。”</p>
+        <cite>—— 理解这句话，就理解了这款游戏的全部胜负逻辑</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- 核心机制 -->
+  <section class="section section--alt" id="mechanics" aria-labelledby="mechTitle">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="eyebrow"><span class="eyebrow__line"></span>六个关键词</p>
+        <h2 id="mechTitle">核心机制，一次讲透</h2>
+        <p class="sec-head__lead">
+          能量、棋手等级、英雄等级、效果联动、装备、竞拍——对局里所有决策，都是这六件事的排列组合。
+        </p>
+      </header>
+
+      <div class="mech">
+
+        <article class="mech__item reveal">
+          <div class="mech__no">01</div>
+          <div class="mech__body">
+            <h3>能量 <span class="tag tag--gold">对局命脉</span></h3>
+            <p>商店里所有英雄牌与效果牌都要花能量购买，售价固定 <b>3 点</b>。对局按回合发放能量，越往后越多：</p>
+            <ul class="mini-li">
+              <li><span>1–3 回合</span><b>每回合 6 点</b></li>
+              <li><span>4–7 回合</span><b>每回合 8 点</b></li>
+              <li><span>8–11 回合</span><b>每回合 12 点</b></li>
+              <li><span>12 回合起</span><b>每回合 15 点</b></li>
+            </ul>
+            <p class="note">注意：卖出的牌只返还 1 点能量，所以买牌要谨慎；中期适当存能，是为后期爆发做准备。</p>
+          </div>
+        </article>
+
+        <article class="mech__item reveal">
+          <div class="mech__no">02</div>
+          <div class="mech__body">
+            <h3>棋手等级 <span class="tag tag--jade">最容易被忽略</span></h3>
+            <p>升级的是<b>棋手</b>等级，不是英雄等级。它同时决定三件事：能上场的英雄数量、刷出高阶英雄的概率、以及升级时可挑的天赋牌。</p>
+            <ul class="mini-li mini-li--rows">
+              <li><span>上场人数</span><em>等级越高，阵位越多</em></li>
+              <li><span>高阶卡概率</span><em>等级越高，越容易见到 4–5 阶</em></li>
+              <li><span>天赋牌</span><em>每次升级都有机会三选一</em></li>
+            </ul>
+            <p class="note">新手最常见的崩盘原因，就是一路买牌忘了升棋手等级。</p>
+          </div>
+        </article>
+
+        <article class="mech__item reveal">
+          <div class="mech__no">03</div>
+          <div class="mech__body">
+            <h3>英雄等级与觉醒 <span class="tag tag--violet">战力来源</span></h3>
+            <p>英雄第一次上场是 1 级，之后靠合成、锦囊、英雄技能、棋手技能、天赋等方式提升等级，等级直接决定战力。</p>
+            <div class="lvl-row">
+              <div class="lvl"><b>1 级</b><em>上场初始</em></div>
+              <div class="lvl"><b>10 级</b><em>技能质变</em></div>
+              <div class="lvl"><b>40 级</b><em>技能质变</em></div>
+              <div class="lvl"><b>100 级</b><em>技能质变</em></div>
+              <div class="lvl lvl--max"><b>999 级</b><em>等级上限</em></div>
+            </div>
+            <p><b>觉醒</b>：收集 4 张同名英雄（即完成 3 次合成），该英雄觉醒，基础属性大幅提升，技能效果也会质变。</p>
+          </div>
+        </article>
+
+        <article class="mech__item reveal">
+          <div class="mech__no">04</div>
+          <div class="mech__body">
+            <h3>效果联动 <span class="tag tag--blue">取胜关键</span></h3>
+            <p>英雄的卡牌效果，才是真正的强度来源。先确定一个阵营方向，围绕核心英雄铺上能和它串起来的效果：</p>
+            <div class="chips">
+              <span class="chip">登场<i>上场即生效一次</i></span>
+              <span class="chip">整备<i>每回合备战阶段自动触发</i></span>
+              <span class="chip">交锋<i>战斗开始瞬间触发</i></span>
+              <span class="chip">复生</span>
+              <span class="chip">牺牲</span>
+              <span class="chip">闪现</span>
+              <span class="chip">开团</span>
+              <span class="chip">转瞬</span>
+              <span class="chip">合成</span>
+              <span class="chip">图腾</span>
+            </div>
+            <p class="note">棋手等级越高、越到后期，关键词越多——所以别只看面板，先看效果能不能互相喂养。</p>
+          </div>
+        </article>
+
+        <article class="mech__item reveal">
+          <div class="mech__no">05</div>
+          <div class="mech__body">
+            <h3>装备与锦囊 <span class="tag tag--green">稳步加战力</span></h3>
+            <p>基础装备穿在英雄身上后，可以铸造成更高阶的装备；在战斗开始前，还能随时换给另一个英雄。</p>
+            <ul class="mini-li mini-li--rows">
+              <li><span>核心输出</span><em>备一件保命装，防被一套带走</em></li>
+              <li><span>锦囊出装备</span><em>一定要拿，战力提升最稳</em></li>
+              <li><span>换装时机</span><em>战斗前随时调整，不用心疼</em></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="mech__item reveal">
+          <div class="mech__no">06</div>
+          <div class="mech__body">
+            <h3>竞拍 <span class="tag tag--red">三次抢牌机会</span></h3>
+            <p>整局共有 <b>3 次</b>竞拍，分别在第 3、7、11 回合结束后开启。竞拍池里会出现高阶英雄牌、强力效果牌和稀有装备。</p>
+            <ul class="mini-li mini-li--rows">
+              <li><span>该抢</span><em>阵容核心关键牌，值得出价</em></li>
+              <li><span>别抢</span><em>非核心牌，随便拿一张基础牌就好</em></li>
+              <li><span>附带奖励</span><em>竞拍后随机发放一张武器牌</em></li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 运营节奏 -->
+  <section class="section" id="flow" aria-labelledby="flowTitle">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="eyebrow"><span class="eyebrow__line"></span>一局棋的四个阶段</p>
+        <h2 id="flowTitle">运营节奏表</h2>
+        <p class="sec-head__lead">
+          同一个阵容，节奏错了也打不过。跟着能量发放走，每个阶段只做该做的事。
+        </p>
+      </header>
+
+      <div class="flow">
+        <div class="flow__rail" aria-hidden="true"></div>
+
+        <article class="flow__step reveal">
+          <div class="flow__dot"><span>1</span></div>
+          <div class="flow__card">
+            <header>
+              <h3>1–3 回合 · 过渡期</h3>
+              <span class="flow__energy">6 能量 / 回合</span>
+            </header>
+            <p>别急着凑完美阵容，先把场面撑起来。有联动的牌优先拿，其次补位。</p>
+            <ul class="ticks">
+              <li>看开局给的英雄再决定方向，不要死磕预设体系</li>
+              <li>1–3 回合掉血不心疼，为中期成型换来资源更重要</li>
+              <li>站位简单处理：前排吃伤害，后排输出</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="flow__step reveal">
+          <div class="flow__dot"><span>2</span></div>
+          <div class="flow__card">
+            <header>
+              <h3>4–7 回合 · 爬等级</h3>
+              <span class="flow__energy">8 能量 / 回合</span>
+            </header>
+            <p>这个阶段的主线是<b>升棋手等级</b>：阵位变多、高阶概率变高，还能三选一天赋。</p>
+            <ul class="ticks">
+              <li>优先把核心英雄堆等级，无关英雄逐步卖掉换钱</li>
+              <li>第 3 回合后的竞拍，只在有核心牌时出手</li>
+              <li>天赋是白送的增益，别错过每次选择</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="flow__step reveal">
+          <div class="flow__dot"><span>3</span></div>
+          <div class="flow__card">
+            <header>
+              <h3>8–11 回合 · 追觉醒</h3>
+              <span class="flow__energy">12 能量 / 回合</span>
+            </header>
+            <p>开始刷核心英雄，把主 C 推到觉醒，技能质变就在这一步。</p>
+            <ul class="ticks">
+              <li>卡池是全服共享的：同行多，关键牌就更难抽</li>
+              <li>发现三家抢同一阵营？及时转方向比硬抢更划算</li>
+              <li>第 7、11 回合后的竞拍，留给最缺的那张牌</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="flow__step reveal">
+          <div class="flow__dot"><span>4</span></div>
+          <div class="flow__card">
+            <header>
+              <h3>12 回合起 · 成型收官</h3>
+              <span class="flow__energy">15 能量 / 回合</span>
+            </header>
+            <p>能量彻底放开，把副 C 也推到觉醒，然后补等级、补装备、调站位。</p>
+            <ul class="ticks">
+              <li>手牌上限 9 张，超出会自动丢弃且不返还能量</li>
+              <li>脆皮多时散开站位，别让突进英雄一锅端</li>
+              <li>决战前给核心输出换上保命装，往往就是那一口气</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 卡牌图鉴 -->
+  <section class="section section--alt" id="cards" aria-labelledby="cardsTitle">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="eyebrow"><span class="eyebrow__line"></span>实时数据</p>
+        <h2 id="cardsTitle">卡牌图鉴</h2>
+        <p class="sec-head__lead">
+          英雄牌、天赋牌、装备牌、效果牌，四类卡牌全部收录。点开任意一张，可以看它的效果、关键词、觉醒形态与获得途径。
+        </p>
+      </header>
+
+      <div class="browser reveal" id="cardBrowser">
+        <div class="browser__bar">
+          <div class="seg" id="cardTypes" role="group" aria-label="卡牌类型">
+            <button class="seg__btn is-active" data-type="hero" aria-pressed="true">英雄牌</button>
+            <button class="seg__btn" data-type="talent" aria-pressed="false">天赋牌</button>
+            <button class="seg__btn" data-type="equip" aria-pressed="false">装备牌</button>
+            <button class="seg__btn" data-type="effect" aria-pressed="false">效果牌</button>
+          </div>
+          <div class="browser__search">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <input type="search" id="cardSearch" placeholder="搜索卡牌名 / 效果 / 阵营…" autocomplete="off" aria-label="搜索卡牌" />
+          </div>
+        </div>
+
+        <div class="browser__filters">
+          <div class="filter-row" id="qualityFilters" aria-label="按阶级筛选">
+            <span class="filter-row__label">阶级</span>
+            <button class="fbtn is-active" data-quality="">全部</button>
+            <button class="fbtn" data-quality="1">1 阶</button>
+            <button class="fbtn" data-quality="2">2 阶</button>
+            <button class="fbtn" data-quality="3">3 阶</button>
+            <button class="fbtn" data-quality="4">4 阶</button>
+            <button class="fbtn" data-quality="5">5 阶</button>
+          </div>
+          <div class="filter-row" id="campFilters" aria-label="按阵营筛选" hidden>
+            <span class="filter-row__label">阵营</span>
+            <button class="fbtn is-active" data-camp="">全部</button>
+          </div>
+          <div class="filter-row filter-row--sort" aria-label="排序">
+            <span class="filter-row__label">排序</span>
+            <button class="fbtn is-active" data-sort="default">默认</button>
+            <button class="fbtn" data-sort="name">名称</button>
+            <button class="fbtn" data-sort="quality">阶级</button>
+          </div>
+        </div>
+
+        <div class="browser__meta">
+          <span id="cardCount">正在连接数据…</span>
+          <button class="linkbtn" id="cardReset" hidden>清除筛选</button>
+        </div>
+
+        <div class="cardgrid" id="cardGrid" aria-live="polite"></div>
+
+        <div class="browser__foot">
+          <button class="btn btn--ghost" id="cardMore" hidden>加载更多</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 棋手厅 -->
+  <section class="section" id="lords" aria-labelledby="lordsTitle">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="eyebrow"><span class="eyebrow__line"></span>你的出场身份</p>
+        <h2 id="lordsTitle">棋手厅</h2>
+        <p class="sec-head__lead">
+          开局先选棋手。每位棋手都有 <b>技能 / 秘技 / 专属</b> 三个槽位，技能决定整局的资源与节奏走向——选对棋手，等于提前走通一半运营。
+        </p>
+      </header>
+      <div class="lordgrid" id="lordGrid"></div>
+      <p class="hint">小提示：新手优先选“能直接补充资源或战斗增益”的棋手，前期会轻松很多。</p>
+    </div>
+  </section>
+
+  <!-- 阵容库 -->
+  <section class="section section--alt" id="lineups" aria-labelledby="lineupsTitle">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="eyebrow"><span class="eyebrow__line"></span>抄作业专区</p>
+        <h2 id="lineupsTitle">热门阵容</h2>
+        <p class="sec-head__lead">
+          按使用量排序的高分阵容，点开就能看到分回合运营、站位思路与装备建议。先用一套成熟的阵容跑通流程，再谈自己的理解。
+        </p>
+      </header>
+      <div class="lineupgrid" id="lineupGrid"></div>
+    </div>
+  </section>
+
+  <!-- 新手建议 -->
+  <section class="section" id="tips" aria-labelledby="tipsTitle">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="eyebrow"><span class="eyebrow__line"></span>少走弯路</p>
+        <h2 id="tipsTitle">新手五条与三个误区</h2>
+      </header>
+
+      <div class="tips">
+        <div class="tips__col reveal">
+          <h3 class="tips__title">先照着做</h3>
+          <ol class="steps">
+            <li><b>先专心一个阵营。</b>前期别多阵营混搭，专注一条线更容易凑出核心联动。</li>
+            <li><b>每一回合都看棋手等级。</b>等级是人口、概率和天赋的总开关。</li>
+            <li><b>把钱花在核心英雄上。</b>无关英雄卖掉落，能量留给主 C 的等级与觉醒。</li>
+            <li><b>看别人在抢什么。</b>卡池固定，同行太多就换方向。</li>
+            <li><b>决战前调整站位与装备。</b>一次换装的收益，往往高于多买一张牌。</li>
+          </ol>
+        </div>
+
+        <div class="tips__col reveal" style="--d:.08s">
+          <h3 class="tips__title tips__title--warn">别这么做</h3>
+          <ul class="warns">
+            <li><b>堆高费就好？</b>没有联动的五阶英雄，打不过一套成型的三阶阵容。</li>
+            <li><b>盲目抢竞拍？</b>除非是核心关键牌，否则高价抢牌只会拖垮你的能量。</li>
+            <li><b>前中期血线焦虑？</b>哪怕只剩 1 滴血，中期阵容成型一样能翻盘。</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="faq-head reveal">新手最常问的六个问题</h3>
+      <div class="faq reveal">
+        <details>
+          <summary>为什么我的英雄等级就是升不上去？</summary>
+          <div class="faq__body">
+            <p>万象棋没有“升星”，英雄上场时永远是 1 级。等级只有三类来源：同一个英雄<b>合成</b>，以及场上机制（锦囊、天赋、英雄技能、棋手技能等）。所以想让主 C 变强，核心是把资源持续投给它，而不是到处买新英雄。</p>
+          </div>
+        </details>
+        <details>
+          <summary>为什么对面全是高阶卡，我打不过？</summary>
+          <div class="faq__body">
+            <p>高阶不等于强。这款游戏的胜负核心是<b>卡牌效果能不能互相串起来</b>：同为 3 阶的英雄，只要联动成立，就能压过一堆没有配合的 5 阶。前期先想清楚“我这套靠什么涨等级、靠什么触发”，比追稀有度重要得多。</p>
+          </div>
+        </details>
+        <details>
+          <summary>棋手等级和英雄等级，先升哪个？</summary>
+          <div class="faq__body">
+            <p>先升<b>棋手等级</b>。它同时决定你能上几个人、能刷出多高阶的卡、以及每次升级的天赋三选一。一般在 4–7 回合就该持续升本，等阵位和概率都够用了，再集中火力给核心英雄堆等级与觉醒。</p>
+          </div>
+        </details>
+        <details>
+          <summary>竞拍环节到底要不要抢？</summary>
+          <div class="faq__body">
+            <p>只有在出现<b>阵容核心关键牌</b>时才值得出价。其他时候随手拿一张基础牌就好，把能量留给后面的搜牌更划算。整局共 3 次竞拍，分别在第 3、7、11 回合结束后开启。</p>
+          </div>
+        </details>
+        <details>
+          <summary>想要的牌一直刷不出来怎么办？</summary>
+          <div class="faq__body">
+            <p>卡池是<b>全场玩家共享</b>的。同一局里如果好几家都在抢同一个阵营，关键牌自然会变难抽。这时候要么提高棋手等级去拿更高的高阶概率，要么果断换一个竞争更小的方向——及时换向，往往比硬抢更划算。</p>
+          </div>
+        </details>
+        <details>
+          <summary>开局连输几个回合，还有机会吗？</summary>
+          <div class="faq__body">
+            <p>有，而且很常见。血量清零才会被淘汰，前期掉血换来的是资源与阵容成型的时间。只要中期阵容搭起来，剩下的那点血完全够翻盘；而且前三名都有奖励，稳住不打崩本身就是胜利。</p>
+          </div>
+        </details>
+      </div>
+
+      <p class="note note--wide reveal">
+        说明：本页的机制与数值（能量发放、竞拍回合、等级节点等）整理自当前公开资料与官方数据，
+        版本更新后可能与游戏内实际略有差异，请以游戏内显示为准。
+      </p>
+    </div>
+  </section>
+
+  <!-- 资讯 -->
+  <section class="section section--alt" id="news" aria-labelledby="newsTitle">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="eyebrow"><span class="eyebrow__line"></span>保持更新</p>
+        <h2 id="newsTitle">最新公告与资讯</h2>
+        <p class="sec-head__lead">版本、赛季、活动都在这里。点开可看正文摘要，也可以跳转官网原文。</p>
+      </header>
+      <div class="seg seg--plain" id="newsCats" role="group" aria-label="资讯分类">
+        <button class="seg__btn is-active" data-cat="all" aria-pressed="true">全部</button>
+        <button class="seg__btn" data-cat="notice" aria-pressed="false">公告</button>
+        <button class="seg__btn" data-cat="news" aria-pressed="false">新闻</button>
+        <button class="seg__btn" data-cat="activity" aria-pressed="false">活动</button>
+        <button class="seg__btn" data-cat="column" aria-pressed="false">栏目</button>
+      </div>
+      <div class="newsgrid" id="newsGrid"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div class="footer__brand">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="1.2" opacity=".55"/>
+          <path d="M16 11.5 20.5 16 16 20.5 11.5 16Z" fill="currentColor" opacity=".9"/>
+        </svg>
+      </span>
+      <div>
+        <strong>王者万象棋 · 新手全景指南</strong>
+        <p>一个给新玩家的非官方介绍页，帮你更快看懂这盘棋。</p>
+      </div>
+    </div>
+
+    <nav class="footer__links" aria-label="相关链接">
+      <a href="https://wxq.qq.com/" target="_blank" rel="noopener nofollow">游戏官网</a>
+      <a href="https://api.tangdouz.com/api/%E4%B8%87%E8%B1%A1%E6%A3%8B.html" target="_blank" rel="noopener nofollow">数据接口文档</a>
+      <a href="#top">回到顶部</a>
+    </nav>
+
+    <p class="footer__legal">
+      本站为玩家自制的学习交流页面，与腾讯公司无关，非官方网站。卡牌、棋手、阵容与资讯数据均来自公开 API（糖豆子 API），
+      版权归原作者与原游戏所有，如涉侵权请联系删除。
+      <span id="footerUpdated"></span>
+    </p>
+  </div>
+</footer>
+
+<!-- 通用弹窗 -->
+<div class="modal" id="modal" hidden>
+  <div class="modal__backdrop" data-close="1"></div>
+  <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal__close" id="modalClose" aria-label="关闭">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <div class="modal__body" id="modalContent"></div>
+  </div>
+</div>
+
+<button class="totop" id="toTop" aria-label="回到顶部" hidden>
+  <svg viewBox="0 0 24 24" fill="none"><path d="M12 19V6M6 12l6-6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<noscript>
+  <div class="noscript">这份指南的卡牌图鉴、棋手与阵容数据需要开启 JavaScript 才能加载，但前面的玩法说明可以直接阅读。</div>
+</noscript>
+
+<script src="assets/js/api.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
